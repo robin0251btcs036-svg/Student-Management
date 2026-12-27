@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" defer></script>
+
+    <!-- Main JavaScript -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+
+                <div>
+                    <h2>StudentHub</h2>
+                    <span>Management System</span>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="#dashboard" class="menu-item active">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#students" class="menu-item">
+                    <span>♙</span>
+                    Students
+                </a>
+
+                <a href="#addStudent" class="menu-item" id="sidebarAddStudent">
+                    <span>＋</span>
+                    Add Student
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">A</div>
+
+                    <div>
+                        <h4>Administrator</h4>
+                        <span>System Admin</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+
+                <div>
+                    <p class="breadcrumb">Pages / Dashboard</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="header-right">
+                    <span class="admin-label">Admin Panel</span>
+                    <div class="header-avatar">A</div>
+                </div>
+
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="dashboard-section">
+
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+
+                    <div>
+                        <h2>Welcome to StudentHub 👋</h2>
+                        <p>Manage your student records from one place.</p>
+                    </div>
+
+                    <button class="primary-btn" id="openAddStudent">
+                        + Add New Student
+                    </button>
+
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">♙</div>
+
+                        <div>
+                            <p>Total Students</p>
+                            <h2 id="totalStudents">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">▤</div>
+
+                        <div>
+                            <p>Total Courses</p>
+                            <h2 id="totalCourses">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">✓</div>
+
+                        <div>
+                            <p>Visible Students</p>
+                            <h2 id="visibleStudents">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">▣</div>
+
+                        <div>
+                            <p>Active Semesters</p>
+                            <h2 id="activeSemesters">0</h2>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Dashboard Analytics -->
+                <section class="charts-grid">
+
+                    <!-- Course Distribution Chart -->
+                    <div class="chart-card">
+
+                        <div class="chart-header">
+                            <div>
+                                <h2>Students by Course</h2>
+                                <p>Course-wise student distribution</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="courseChart"></canvas>
+                        </div>
+
+                    </div>
+
+                    <!-- Semester Distribution Chart -->
+                    <div class="chart-card">
+
+                        <div class="chart-header">
+                            <div>
+                                <h2>Students by Semester</h2>
+                                <p>Semester-wise student distribution</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="semesterChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Students Section -->
+                <section id="students" class="students-section">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Student Records</h2>
+                            <p>View and manage all registered students.</p>
+                        </div>
+
+                        <button class="primary-btn" id="openAddStudent2">
+                            + Add Student
+                        </button>
+
+                    </div>
+
+                    <!-- Search -->
+                    <div class="table-controls">
+
+                        <div class="search-box">
+
+                            <span>⌕</span>
+
+                            <input type="text" id="searchInput" placeholder="Search by student name, ID or course...">
+
+                        </div>
+
+                    </div>
+
+                    <!-- Student Table -->
+                    <div class="table-container">
+
+                        <table class="student-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Course</th>
+                                    <th>Semester</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="studentsTableBody">
+
+                                <tr>
+                                    <td colspan="7" class="loading-message">
+                                        Loading student records...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- Add / Edit Student Modal -->
+            <div class="modal-overlay" id="studentModal">
+
+                <div class="modal">
+
+                    <div class="modal-header">
+
+                        <div>
+                            <h2 id="formTitle">Add New Student</h2>
+                            <p>Enter the student's information below.</p>
+                        </div>
+
+                        <button class="close-btn" id="closeModal">
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <form id="studentForm">
+
+                        <input type="hidden" id="studentId">
+
+                        <div class="form-group">
+
+                            <label for="studentName">Student Name</label>
+
+                            <input type="text" id="studentName" placeholder="Enter student name" maxlength="100"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentEmail">Email Address</label>
+
+                            <input type="email" id="studentEmail" placeholder="student@example.com" maxlength="120"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentPhone">Phone Number</label>
+
+                            <input type="tel" id="studentPhone" placeholder="Enter phone number" maxlength="20">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentCourse">Course</label>
+
+                            <select id="studentCourse" required>
+
+                                <option value="">Select Course</option>
+                                <option value="B.Tech CSE">B.Tech CSE</option>
+                                <option value="B.Tech AI & ML">B.Tech AI & ML</option>
+                                <option value="BCA">BCA</option>
+                                <option value="BBA">BBA</option>
+                                <option value="MCA">MCA</option>
+                                <option value="MBA">MBA</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentSemester">Semester</label>
+
+                            <select id="studentSemester" required>
+
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="modal-actions">
+
+                            <button type="button" class="secondary-btn" id="cancelModal">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="primary-btn" id="submitStudent">
+                                Save Student
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- Individual Student Profile Modal -->
+            <div class="modal-overlay" id="profileModal">
+
+                <div class="profile-modal">
+
+                    <!-- Profile Header -->
+                    <div class="profile-header">
+
+                        <button type="button" class="close-btn profile-close-btn" id="closeProfileModal">
+                            &times;
+                        </button>
+
+                        <div class="profile-avatar" id="profileAvatar">
+                            S
+                        </div>
+
+                        <h2 id="profileName">Student Name</h2>
+
+                        <p id="profileCourseHeading">
+                            Student Course
+                        </p>
+
+                        <span class="profile-id-badge" id="profileId">
+                            Student ID
+                        </span>
+
+                    </div>
+
+                    <!-- Profile Details -->
+                    <div class="profile-details">
+
+                        <h3>Personal Information</h3>
+
+                        <div class="profile-detail-grid">
+
+                            <div class="profile-detail-item">
+
+                                <span class="profile-label">
+                                    Email Address
+                                </span>
+
+                                <p id="profileEmail">-</p>
+
+                            </div>
+
+                            <div class="profile-detail-item">
+
+                                <span class="profile-label">
+                                    Phone Number
+                                </span>
+
+                                <p id="profilePhone">-</p>
+
+                            </div>
+
+                        </div>
+
+                        <h3>Academic Information</h3>
+
+                        <div class="profile-detail-grid">
+
+                            <div class="profile-detail-item">
+
+                                <span class="profile-label">
+                                    Course
+                                </span>
+
+                                <p id="profileCourse">-</p>
+
+                            </div>
+
+                            <div class="profile-detail-item">
+
+                                <span class="profile-label">
+                                    Current Semester
+                                </span>
+
+                                <p id="profileSemester">-</p>
+
+                            </div>
+
+                        </div>
+
+                        <h3>Registration Information</h3>
+
+                        <div class="profile-detail-item registration-detail">
+
+                            <span class="profile-label">
+                                Registration Date
+                            </span>
+
+                            <p id="profileCreatedAt">Not available</p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Profile Footer -->
+                    <div class="profile-footer">
+
+                        <button type="button" class="secondary-btn" id="profileDoneBtn">
+                            Close Profile
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Notification -->
+            <div class="toast" id="toast"></div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                StudentHub Student Management System |
+                Developed using Java Servlets, JDBC and MySQL
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

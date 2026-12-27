@@ -1,0 +1,27 @@
+# Maven build output
+target/
+
+# Bundled Tomcat runtime
+bin/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local database credentials
+src/main/resources/db.properties
+
+# Environment secrets
+.env
+.env.*
+
+# Logs and compiled files
+*.log
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local modernization tooling
+.github/modernize/
